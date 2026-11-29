@@ -70,12 +70,12 @@
   const template = buildTemplate()
   if (!template) return
 
-  function makeGroup(width, height, sideX) {
+  function makeGroup(width, height, sideX, cyFactor) {
     const scale = rnd(0.62, 0.9)
     const half = template.w * scale / 2
     return {
       cx: clamp(width * sideX, half + 16, width - half - 16),
-      cy: rnd(height * 0.26, height * 0.74),
+      cy: clamp(height * (cyFactor || 0.5) + rnd(-24, 24), 80, height - 80),
       scale,
       vx: rnd(-0.12, 0.12),
       vy: rnd(-0.08, 0.08),
@@ -117,11 +117,12 @@
       canvas.height = Math.round(height * dpr)
       canvas.style.width = width + 'px'
       canvas.style.height = height + 'px'
-      const count = width < 760 ? 1 : 2
+      const count = width < 760 ? (index % 2 === 0 ? 1 : 0) : 1
+      const sides = [0.82, 0.13, 0.85, 0.18]
+      const bands = [0.55, 0.32, 0.2, 0.7]
       groups = []
       for (let i = 0; i < count; i++) {
-        const side = count === 2 ? (i === 0 ? 0.12 : 0.88) : 0.5
-        groups.push(makeGroup(width, height, side))
+        groups.push(makeGroup(width, height, sides[index % sides.length], bands[index % bands.length]))
       }
       draw(performance.now())
     }
