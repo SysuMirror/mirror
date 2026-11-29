@@ -17,9 +17,12 @@
       }, 8300);
     }
   </script>
-  <link rel="stylesheet" href="/landing-fx.css?v=16">
+  <link rel="stylesheet" href="/landing-fx.css?v=23">
   <script src="/landing-mirror.js?v=3" defer></script>
+  <script src="/starfield.js?v=1" defer></script>
   <script src="/landing-fx.js?v=10" defer></script>
+  <script src="/fusion-fx.js?v=6" defer></script>
+  <script src="/mirror-fields.js?v=3" defer></script>
 </head>
 <body>
   <section class="hm-hero" aria-label="沕鉴 Mirror 品牌开屏">
@@ -47,9 +50,12 @@
   <main id="main" tabindex="-1">
     <span id="hm-top" aria-hidden="true"></span>
     <section class="intro" id="intro" tabindex="-1" aria-labelledby="intro-title">
-      <picture class="intro-art" aria-hidden="true">
-        <img src="/assets/mirror-facets.webp" width="1260" height="1260" alt="" fetchpriority="high">
-      </picture>
+      <div class="intro-art" aria-hidden="true">
+        <picture>
+          <img src="/assets/mirror-facets.webp" width="1260" height="1260" alt="" fetchpriority="high">
+        </picture>
+        <span class="shard-glint"></span>
+      </div>
       <div class="wrap intro-inner">
         <div class="intro-copy">
           <h1 id="intro-title">从业务构想到<br>系统交付</h1>
@@ -131,6 +137,38 @@
       </div>
     </section>
 
+    <div class="platform-marquee" aria-label="已接入的平台">
+      <div class="platform-marquee__row">
+        <a class="platform-card" href="https://ssemarket.cn/new/"><span class="platform-card__mark" aria-hidden="true">集</span><span><span class="platform-card__name">软工集市</span><span class="platform-card__desc">信息发布、业务协作与管理</span></span></a>
+        <a class="platform-card" href="https://iwiki.ssemarket.cn/"><span class="platform-card__mark" aria-hidden="true">i</span><span><span class="platform-card__name">iWiki 知识库</span><span class="platform-card__desc">项目目录与团队知识协作</span></span></a>
+        <a class="platform-card" href="https://sso.ssemarket.cn/"><span class="platform-card__mark" aria-hidden="true">U</span><span><span class="platform-card__name">UniSSO</span><span class="platform-card__desc">统一身份与单点登录</span></span></a>
+        <a class="platform-card" href="https://cloud.ssemarket.cn/"><span class="platform-card__mark" aria-hidden="true">Y</span><span><span class="platform-card__name">YatTerra 云平台</span><span class="platform-card__desc">容器、GPU 与存储</span></span></a>
+        <a class="platform-card" href="https://ssemarket.cn/new/"><span class="platform-card__mark" aria-hidden="true">集</span><span><span class="platform-card__name">软工集市</span><span class="platform-card__desc">信息发布、业务协作与管理</span></span></a>
+        <a class="platform-card" href="https://iwiki.ssemarket.cn/"><span class="platform-card__mark" aria-hidden="true">i</span><span><span class="platform-card__name">iWiki 知识库</span><span class="platform-card__desc">项目目录与团队知识协作</span></span></a>
+        <a class="platform-card" href="https://sso.ssemarket.cn/"><span class="platform-card__mark" aria-hidden="true">U</span><span><span class="platform-card__name">UniSSO</span><span class="platform-card__desc">统一身份与单点登录</span></span></a>
+        <a class="platform-card" href="https://cloud.ssemarket.cn/"><span class="platform-card__mark" aria-hidden="true">Y</span><span><span class="platform-card__name">YatTerra 云平台</span><span class="platform-card__desc">容器、GPU 与存储</span></span></a>
+      </div>
+      <div class="platform-marquee__row platform-marquee__row--reverse">
+        <a class="platform-card" href="https://turing.ssemarket.cn/"><span class="platform-card__mark" aria-hidden="true">图</span><span><span class="platform-card__name">图灵科竞协会</span><span class="platform-card__desc">竞赛、组队与知识库</span></span></a>
+        <a class="platform-card" href="https://uec.sysu.edu.cn/login"><span class="platform-card__mark" aria-hidden="true">校</span><span><span class="platform-card__name">校企合作平台</span><span class="platform-card__desc">研究生院校企对接</span></span></a>
+        <div class="platform-card"><span class="platform-card__mark" aria-hidden="true">萤</span><span><span class="platform-card__name">萤火故事屋</span><span class="platform-card__desc">与中山大学旅游学院合作</span></span></div>
+        <a class="platform-card" href="https://turing.ssemarket.cn/"><span class="platform-card__mark" aria-hidden="true">图</span><span><span class="platform-card__name">图灵科竞协会</span><span class="platform-card__desc">竞赛、组队与知识库</span></span></a>
+        <a class="platform-card" href="https://uec.sysu.edu.cn/login"><span class="platform-card__mark" aria-hidden="true">校</span><span><span class="platform-card__name">校企合作平台</span><span class="platform-card__desc">研究生院校企对接</span></span></a>
+        <div class="platform-card"><span class="platform-card__mark" aria-hidden="true">萤</span><span><span class="platform-card__name">萤火故事屋</span><span class="platform-card__desc">与中山大学旅游学院合作</span></span></div>
+      </div>
+    </div>
+
+    <section class="showcase" aria-labelledby="showcase-title">
+      <div class="showcase__pin">
+        <img class="showcase__media" src="/assets/mirror-facets.webp" width="1260" height="1260" alt="" loading="lazy">
+        <div class="showcase__copy">
+          <p class="showcase__kicker">走进真实场景</p>
+          <h2 id="showcase-title">系统不该只停在<br>演示里</h2>
+          <p class="showcase__sub">从需求分析到上线运行，把软件放进真实的业务流程，由同一支团队负责到底。</p>
+        </div>
+      </div>
+    </section>
+
     <section class="chapter" id="hm-partners" tabindex="-1" aria-labelledby="partners-title">
       <div class="wrap">
         <div class="chapter-head">
@@ -195,6 +233,15 @@
       </div>
     </section>
   </main>
+
+  <section class="signature" aria-labelledby="signature-title">
+    <div class="wrap">
+      <p class="signature__kicker">Software defines the world · Engineering builds the future</p>
+      <h2 class="signature__line" id="signature-title">软件定义世界，<em>工程铸就未来</em></h2>
+      <div class="signature__rule" aria-hidden="true"></div>
+      <p class="signature__sub">沕鉴工作室 · 把技术做进真实场景</p>
+    </div>
+  </section>
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
