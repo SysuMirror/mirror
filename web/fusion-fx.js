@@ -5,7 +5,7 @@
 
   /* ---------------- 滚动揭示 ---------------- */
   const revealTargets = document.querySelectorAll(
-    '.chapter-head, .service-list article, .work-platforms li, .work-architecture, .partner-card, .delivery li, .contact-copy, .contact-form'
+    '.chapter-head, .service-list article, .work-platforms li, .work-architecture, .partner-row, .delivery li, .contact-copy, .contact-form'
   )
   if (revealTargets.length && typeof IntersectionObserver === 'function' && !reducedMotion.matches) {
     revealTargets.forEach((el, index) => {
