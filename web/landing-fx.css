@@ -81,8 +81,7 @@ h2 { font-size: clamp(34px, 5.6vw, 76px); }
   width: 1px;
   background: linear-gradient(180deg, transparent, var(--line) 6%, var(--line) 94%, transparent);
 }
-.chapter-head::before,
-.contact-copy::before {
+.chapter > .wrap::after {
   content: counter(chapter, decimal-leading-zero);
   position: absolute;
   left: calc(var(--gutter) + 1px);
@@ -99,10 +98,8 @@ h2 { font-size: clamp(34px, 5.6vw, 76px); }
   font: 500 11px / 1 "IBM Plex Mono", monospace;
   letter-spacing: .04em;
 }
-.chapter-head::before,
-.contact-copy::before { transition: border-color .3s var(--ease), color .3s var(--ease), box-shadow .3s var(--ease); }
-.chapter.is-current .chapter-head::before,
-.chapter.is-current .contact-copy::before {
+.chapter > .wrap::after { transition: border-color .3s var(--ease), color .3s var(--ease), box-shadow .3s var(--ease); }
+.chapter.is-current > .wrap::after {
   border-color: var(--blue);
   color: var(--blue);
   box-shadow: 0 0 16px rgba(190, 212, 248, .35);
@@ -452,7 +449,6 @@ a.platform-card:hover { border-color: rgba(190, 212, 248, .45); background: rgba
 .plate-block { margin-top: clamp(44px, 6vw, 84px); }
 .plate-block__title { font-family: "Songti SC", "Noto Serif SC", "SimSun", serif; font-size: clamp(30px, 3.8vw, 46px); font-weight: 600; line-height: 1.2; }
 .plate-block__text { margin-top: 14px; max-width: 30em; color: var(--muted); }
-.plate-block__image { width: 100%; height: auto; margin-top: clamp(24px, 3.5vw, 40px); border-radius: 14px; background: radial-gradient(closest-side, rgba(120, 160, 220, .12), transparent 70%); }
 
 .delivery { padding: 0; border-block: 1px solid var(--line); list-style: none; counter-reset: step; }
 .delivery li { counter-increment: step; display: grid; grid-template-columns: clamp(40px, 5vw, 84px) minmax(0, .55fr) minmax(0, 1fr); align-items: baseline; gap: 8px clamp(20px, 4vw, 60px); padding-block: clamp(20px, 3vw, 34px); border-bottom: 1px solid var(--line); }
@@ -508,7 +504,7 @@ a.platform-card:hover { border-color: rgba(190, 212, 248, .45); background: rgba
   .signature .wrap::before { left: calc(var(--gutter) + 12px); }
   .signature .wrap::after { left: calc(var(--gutter) + 8px); width: 9px; height: 9px; }
   .chapter > .wrap::before { left: calc(var(--gutter) + 12px); }
-  .chapter-head::before, .contact-copy::before { left: calc(var(--gutter) - 3px); width: 30px; height: 30px; font-size: 10px; }
+  .chapter > .wrap::after { left: calc(var(--gutter) - 3px); width: 30px; height: 30px; font-size: 10px; }
   .mirror-field { display: none; }
   .showcase { height: auto; }
   .showcase__pin { position: relative; height: auto; min-height: 560px; padding-block: 90px 70px; align-content: end; }
