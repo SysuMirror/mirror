@@ -22,29 +22,13 @@
     revealTargets.forEach((el) => io.observe(el))
   }
 
-  /* ---------------- 沉浸段视差 ---------------- */
-  const showcase = document.querySelector('.showcase')
-  if (showcase && window.matchMedia('(min-width: 901px)').matches && !reducedMotion.matches) {
-    const media = showcase.querySelector('.showcase__media')
-    const copy = showcase.querySelector('.showcase__copy')
-    let ticking = false
-    function updateShowcase() {
-      ticking = false
-      const rect = showcase.getBoundingClientRect()
-      const total = Math.max(1, rect.height - window.innerHeight)
-      const progress = Math.min(1, Math.max(0, -rect.top / total))
-      media.style.transform =
-        'translateY(calc(-50% + ' + (progress * 120).toFixed(1) + 'px)) scale(' + (1 + progress * 0.14).toFixed(3) + ') rotate(' + (progress * 4).toFixed(2) + 'deg)'
-      media.style.opacity = (0.36 + progress * 0.28).toFixed(2)
-      copy.style.transform = 'translateY(' + ((0.5 - progress) * 48).toFixed(1) + 'px)'
-    }
-    window.addEventListener('scroll', () => {
-      if (ticking) return
-      ticking = true
-      requestAnimationFrame(updateShowcase)
-    }, { passive: true })
-    window.addEventListener('resize', updateShowcase)
-    updateShowcase()
+  /* ---------------- 章节节点高亮 ---------------- */
+  const chapters = Array.from(document.querySelectorAll('.chapter'))
+  if (chapters.length && typeof IntersectionObserver === 'function') {
+    const chapterObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => entry.target.classList.toggle('is-current', entry.isIntersecting))
+    }, { rootMargin: '-32% 0px -42% 0px' })
+    chapters.forEach((chapter) => chapterObserver.observe(chapter))
   }
 
   /* ---------------- 导航微倾斜 ---------------- */
