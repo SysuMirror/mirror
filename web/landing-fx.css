@@ -432,7 +432,7 @@ a.platform-card:hover { border-color: rgba(190, 212, 248, .45); background: rgba
   background: var(--line-strong);
 }
 .signature__kicker { color: #7d90a8; font: 500 12px / 1.6 "IBM Plex Mono", monospace; letter-spacing: .18em; }
-.signature__line { margin-top: 22px; font-size: clamp(34px, 5.4vw, 74px); }
+.signature__line { margin-top: 22px; font-size: clamp(15px, 3.7vw, 50px); line-height: 1.25; white-space: nowrap; }
 .signature__line em { font-style: italic; color: var(--blue); }
 .signature__rule { width: min(420px, 62%); margin-top: 30px; border-top: 1px solid var(--line); }
 .signature__sub { margin-top: 16px; color: var(--muted); font-size: 14px; }
